@@ -1,0 +1,125 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650" role="img" aria-labelledby="title desc">
+  <title id="title">绿色鹦鹉吉祥物</title>
+  <desc id="desc">浅绿色身体与头部连成一体，橙色颈环贴合颈部轮廓，深绿色翅膀覆盖身体下缘，橙色喙与头部自然连接。</desc>
+<style>
+  /* 整体轻柔上下浮动 */
+  #parrot {
+    animation: idle-bob 3.8s ease-in-out infinite;
+  }
+
+  @keyframes idle-bob {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* 偶尔眨眼 */
+  #eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 4.8s infinite;
+  }
+
+  @keyframes blink {
+    0%, 44%, 48%, 100% {
+      transform: scaleY(1);
+    }
+    46% {
+      transform: scaleY(0.08);
+    }
+  }
+</style>
+  <!-- 鹦鹉整体 -->
+  <g id="parrot">
+
+    <!-- 尾巴 -->
+    <path
+      id="tail"
+      d="M278 486 L118 620 Q105 632 110 610 L225 445 Z"
+      fill="#238900"
+    />
+
+    <!-- 身体和头部 -->
+    <path
+      id="body"
+      d="M165 490
+        L350 211
+        C370 178 405 143 452 143
+        C494 143 525 174 525 214
+        C525 244 509 268 489 284
+        C485 362 463 444 417 490
+        C387 515 339 521 282 515 Z"
+      fill="#9BD15A"
+    />
+
+    <!-- 橙色颈环 -->
+    <path
+      id="collar"
+      d="M350 211
+        C367 239 393 263 424 278
+        C448 290 472 294 490 286
+        L483 306
+        C460 311 435 303 414 292
+        C382 276 357 251 340 226 Z"
+      fill="#E85B24"
+    />
+
+    <!-- 翅膀 -->
+    <g id="wing" transform="translate(-22 0)">
+      <path
+        d="M165 505
+          C228 430 294 320 350 286
+          C390 261 440 280 455 322
+          C472 369 441 414 397 444
+          C337 485 244 508 165 505 Z"
+        fill="#238900"
+      />
+    </g>
+
+    <!-- 嘴部 -->
+    <path
+      id="beak"
+      transform="rotate(12 487 290) translate(0 -8)"
+      d="M511 243
+        C529 252 539 275 538 299
+        C537 319 527 334 516 340
+        C514 320 504 306 487 298
+        C484 278 491 252 511 243 Z"
+      fill="#E85B24"
+    />
+
+    <!-- 眼睛 -->
+    <g id="eye">
+      <circle
+        id="pupil"
+        cx="461"
+        cy="220"
+        r="14"
+        fill="#242424"
+      />
+    </g>
+
+    <!-- 双脚 -->
+    <g id="feet" fill="#79664F">
+      <ellipse
+        cx="397"
+        cy="520"
+        rx="14"
+        ry="31"
+        transform="rotate(-38 397 520)"
+      />
+      <ellipse
+        cx="450"
+        cy="515"
+        rx="14"
+        ry="31"
+        transform="rotate(-38 450 515)"
+      />
+    </g>
+
+  </g>
+</svg>
