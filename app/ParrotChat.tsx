@@ -26,18 +26,63 @@ export default function ParrotChat({
 }: ParrotChatProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSend() {
+  async function handleSend() {
     const text = input.trim();
 
-    if (!text) return;
+    if (!text || isLoading) return;
 
-    setMessages((previous) => [
-      ...previous,
-      { role: "user", content: text },
-    ]);
+    const userMessage: Message = {
+      role: "user",
+      content: text,
+    };
 
+    const nextMessages = [...messages, userMessage];
+
+    setMessages(nextMessages);
     setInput("");
+    setError("");
+    setIsLoading(true);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          messages: nextMessages,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "请求失败，请稍后再试。");
+      }
+
+      if (typeof data.reply !== "string" || !data.reply.trim()) {
+        throw new Error("耶奇暂时没有生成回复，请再试一次。");
+      }
+
+      setMessages((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          content: data.reply,
+        },
+      ]);
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "网络连接失败，请稍后再试。"
+      );
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -117,6 +162,20 @@ export default function ParrotChat({
                   {message.content}
                 </div>
               ))}
+
+              {/* AI 思考状态 */}
+              {isLoading && (
+                <div className="self-start rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-sm text-slate-500 shadow-sm">
+                  耶奇正在思考……
+                </div>
+              )}
+
+              {/* 错误提示 */}
+              {error && (
+                <div className="self-start rounded-xl bg-red-50 px-3 py-2 text-sm text-red-600">
+                  {error}
+                </div>
+              )}
             </div>
 
             {/* 输入区域 */}
@@ -131,12 +190,13 @@ export default function ParrotChat({
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 placeholder="输入你想说的话..."
-                className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-emerald-500"
+                disabled={isLoading}
+                className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-emerald-500 disabled:bg-slate-50"
               />
 
               <button
                 type="submit"
-                disabled={!input.trim()}
+                disabled={!input.trim() || isLoading}
                 className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 发送
